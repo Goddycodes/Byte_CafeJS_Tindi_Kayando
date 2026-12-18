@@ -296,6 +296,21 @@ form.addEventListener('submit', (event) => {
 // PART 8 – Load the menu with fetch() and async/await
 // ---------------------------------------------------------------------
 // 8a. async function loadMenu() { … }
+async function loadMenu() {
+  menuStatus.textContent = 'Loading the menu…';
+  try {
+    const response = await fetch('data/menu.json');
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    menu = await response.json();
+    renderMenu();
+  } catch (error) {
+    console.error('Could not load the menu:', error);
+    menuStatus.textContent = 'Sorry, the menu could not be loaded. Please try again.';
+    menuStatus.classList.add('is-error');
+  }
+}
 
 
 // ---------------------------------------------------------------------
